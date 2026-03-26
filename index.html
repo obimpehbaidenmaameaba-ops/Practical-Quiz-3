@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Solar System</title>
+    <script src="script/aframe.min.js"></script>
+    <style>
+      #info-box {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.7);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        font-family: Arial;
+        font-size: 18px;
+        display: none;
+        z-index: 999;
+      }
+      #controls-hint {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: rgba(0,0,0,0.6);
+        color: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        font-family: Arial;
+        font-size: 14px;
+        z-index: 999;
+      }
+    </style>
+  </head>
+  <body>
+
+   
+
+    <a-scene>
+
+      <!-- Camera with full movement -->
+      <a-entity id="rig" position="0 20 30">
+        <a-camera look-controls
+                  wasd-controls="fly: true; acceleration: 100"
+                  far="2000">
+        </a-camera>
+      </a-entity>
+
+      <!-- Background stars -->
+      <a-sky src="texture/2k_stars_milky_way.jpg"></a-sky>
+
+      <!-- Sun -->
+      <a-sphere src="texture/2k_sun.jpg" position="0 0 0" radius="2.5"
+        segments-height="32" segments-width="32"
+        onclick="showInfo('☀️ Sun - The star at the center of our Solar System')">
+      </a-sphere>
+
+      <!-- Mercury orbit ring - thin, slightly glowing -->
+      <a-torus position="0 0 0" radius="4" radius-tubular="0.015" color="#aaaaaa" opacity="0.5" rotation="90 0 0" segments-tubular="120"></a-torus>
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear">
+        <a-sphere src="texture/2k_mercury.jpg" position="4 0 0" radius="0.25"
+          onclick="showInfo('☿ Mercury - Closest planet to the Sun')">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Venus orbit ring -->
+      <a-torus position="0 0 0" radius="6" radius-tubular="0.015" color="#ddccaa" opacity="0.5" rotation="90 0 0" segments-tubular="120"></a-torus>
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 7000; easing: linear">
+        <a-sphere src="texture/2k_venus_surface.jpg" position="6 0 0" radius="0.4"
+          onclick="showInfo('♀️ Venus - Hottest planet in the Solar System')">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Earth orbit ring -->
+      <a-torus position="0 0 0" radius="8" radius-tubular="0.015" color="#4488ff" opacity="0.5" rotation="90 0 0" segments-tubular="120"></a-torus>
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+        <a-sphere src="texture/2k_earth_daymap.jpg" position="8 0 0" radius="0.45"
+          onclick="showInfo('🌍 Earth - Our home planet')">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Moon -->
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+        <a-entity position="8 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+          <a-sphere src="texture/2k_moon.jpg" position="0.9 0 0" radius="0.12"
+            onclick="showInfo('🌙 Moon - Earths natural satellite')">
+          </a-sphere>
+        </a-entity>
+      </a-entity>
+
+      <!-- Mars orbit ring -->
+      <a-torus position="0 0 0" radius="10.5" radius-tubular="0.015" color="#ff6644" opacity="0.5" rotation="90 0 0" segments-tubular="120"></a-torus>
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 13000; easing: linear">
+        <a-sphere src="texture/2k_mars.jpg" position="10.5 0 0" radius="0.35"
+          onclick="showInfo('♂️ Mars - The Red Planet')">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Jupiter orbit ring -->
+      <a-torus position="0 0 0" radius="13.5" radius-tubular="0.015" color="#ffaa66" opacity="0.5" rotation="90 0 0" segments-tubular="120"></a-torus>
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        <a-sphere src="texture/2k_jupiter.jpg" position="13.5 0 0" radius="1.1"
+          onclick="showInfo('♃ Jupiter - Largest planet in the Solar System')">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Saturn orbit ring -->
+      <a-torus position="0 0 0" radius="17" radius-tubular="0.015" color="#ddbb88" opacity="0.5" rotation="90 0 0" segments-tubular="120"></a-torus>
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 28000; easing: linear">
+        <a-sphere src="texture/2k_saturn.jpg" position="17 0 0" radius="0.9"
+          onclick="showInfo('♄ Saturn - Famous for its beautiful rings')">
+        </a-sphere>
+        <!-- REALISTIC SATURN RINGS - Multiple torus layers for realistic look -->
+        <!-- Main ring (thick, semi-transparent) -->
+        <a-torus position="17 0 0" radius="1.45" radius-tubular="0.12" 
+          color="#c2a575" opacity="0.85" rotation="85 20 0" material="side: double; transparent: true">
+        </a-torus>
+        <!-- Middle ring (wider, lighter) -->
+        <a-torus position="17 0 0" radius="1.75" radius-tubular="0.09" 
+          color="#b5926a" opacity="0.75" rotation="80 25 0" material="side: double; transparent: true">
+        </a-torus>
+        <!-- Inner ring (darker) -->
+        <a-torus position="17 0 0" radius="1.2" radius-tubular="0.1" 
+          color="#9b7a55" opacity="0.8" rotation="88 15 0" material="side: double; transparent: true">
+        </a-torus>
+        <!-- Outer thin ring -->
+        <a-torus position="17 0 0" radius="1.95" radius-tubular="0.06" 
+          color="#dbbc8a" opacity="0.65" rotation="82 22 0" material="side: double; transparent: true">
+        </a-torus>
+        <!-- Very outer faint ring -->
+        <a-torus position="17 0 0" radius="2.15" radius-tubular="0.04" 
+          color="#e6cc99" opacity="0.5" rotation="84 18 0" material="side: double; transparent: true">
+        </a-torus>
+      </a-entity>
+      </a-entity>
+
+      </a-entity>
+
+      <!-- Uranus orbit ring -->
+      <a-torus position="0 0 0" radius="20" radius-tubular="0.015" color="#88ddff" opacity="0.5" rotation="90 0 0" segments-tubular="120"></a-torus>
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 40000; easing: linear">
+        <a-sphere src="texture/2k_uranus.jpg" position="20 0 0" radius="0.6"
+          onclick="showInfo('⛢ Uranus - Rotates on its side')">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Neptune orbit ring -->
+      <a-torus position="0 0 0" radius="23" radius-tubular="0.015" color="#4455ff" opacity="0.5" rotation="90 0 0" segments-tubular="120"></a-torus>
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 55000; easing: linear">
+        <a-sphere src="texture/2k_neptune.jpg" position="23 0 0" radius="0.6"
+          onclick="showInfo('♆ Neptune - Farthest planet from the Sun')">
+        </a-sphere>
+      </a-entity>
+
+    </a-scene>
+
+    <script>
+      function showInfo(text) {
+        var box = document.getElementById('info-box');
+        box.innerHTML = text;
+        box.style.display = 'block';
+        setTimeout(function() {
+          box.style.display = 'none';
+        }, 3000);
+      }
+    </script>
+
+  </body>
+</html>
